@@ -26,8 +26,17 @@ EXTRA_ARGS = {"gpu-affinity-1a.ps1": ["-StutterGuardDataDirectory", "{tmp}"]}
 STEP_EXIT_CODE_SCRIPTS = [p for p in ENTRY_SCRIPTS if p.name != "kbd-crash-dump.ps1"]
 
 
+# session-bracket-task.ps1 takes no -EvidenceRoot (its saved state always goes to the account's
+# Desktop\latency-evidence) and words its stop as a refusal; changes/windows/README.md.
+NO_EVIDENCE_ROOT = {"session-bracket-task.ps1"}
+STOP_WORDS = {"session-bracket-task.ps1": "REFUSED, nothing changed"}
+
+
 def extra_args(script: Path, tmp_path: Path) -> list[str]:
-    return [a.replace("{tmp}", str(tmp_path)) for a in EXTRA_ARGS.get(script.name, [])]
+    args = [a.replace("{tmp}", str(tmp_path)) for a in EXTRA_ARGS.get(script.name, [])]
+    if script.name not in NO_EVIDENCE_ROOT:
+        args += ["-EvidenceRoot", str(tmp_path / "ev")]
+    return args
 
 
 def find_pwsh() -> str | None:
@@ -61,7 +70,7 @@ def test_script_analyzer_and_pester_suite_pass():
 
 @pytest.mark.parametrize("script", STEP_EXIT_CODE_SCRIPTS, ids=lambda p: p.name)
 def test_two_verbs_are_refused_by_the_real_script(script, tmp_path):
-    result = run(["-File", str(script), "-Apply", "-Undo", *extra_args(script, tmp_path), "-EvidenceRoot", str(tmp_path / "ev")])
+    result = run(["-File", str(script), "-Apply", "-Undo", *extra_args(script, tmp_path)])
     assert result.returncode == 2
     assert "name one verb" in result.stdout
     assert not (tmp_path / "ev").exists()
@@ -70,7 +79,7 @@ def test_two_verbs_are_refused_by_the_real_script(script, tmp_path):
 @pytest.mark.parametrize("script", STEP_EXIT_CODE_SCRIPTS, ids=lambda p: p.name)
 def test_plan_off_windows_stops_without_writing(script, tmp_path):
     """Off Windows the adapters cannot run; Plan must stop with exit 2 and change nothing."""
-    result = run(["-File", str(script), *extra_args(script, tmp_path), "-EvidenceRoot", str(tmp_path / "ev")])
+    result = run(["-File", str(script), *extra_args(script, tmp_path)])
     assert result.returncode == 2, result.stdout + result.stderr
-    assert "STOPPED" in result.stdout
+    assert STOP_WORDS.get(script.name, "STOPPED") in result.stdout
     assert not (tmp_path / "ev").exists()
