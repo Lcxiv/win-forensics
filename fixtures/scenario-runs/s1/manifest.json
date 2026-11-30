@@ -1,7 +1,7 @@
 {
   "manifest_version": "1.2.0",
   "bundle_id": "20260301T120001Z_s1_ae3a76a9",
-  "created_utc": "2026-03-01T12:13:17.0000000Z",
+  "created_utc": "2026-03-01T12:13:38.0000000Z",
   "scenario": {
     "id": "s1",
     "version": "1.1.0",
@@ -22,7 +22,7 @@
   },
   "capture": {
     "start_utc": "2026-03-01T12:00:01.0000000Z",
-    "stop_utc": "2026-03-01T12:13:17.0000000Z",
+    "stop_utc": "2026-03-01T12:13:38.0000000Z",
     "orchestrator": "wf-runner:s1",
     "orchestrator_version": "1.1.0",
     "elevated": true,
@@ -4558,7 +4558,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:10:36.0000000Z",
+        "at_utc": "2026-03-01T12:10:42.0000000Z",
         "checks": [
           {
             "name": "class_readable",
@@ -4579,7 +4579,7 @@
         "300"
       ],
       "started_utc": "2026-03-01T12:10:31.0000000Z",
-      "stopped_utc": "2026-03-01T12:10:37.0000000Z",
+      "stopped_utc": "2026-03-01T12:10:43.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -4648,8 +4648,8 @@
           "window_days": null,
           "window_start_utc": null,
           "window_end_utc": null,
-          "records_read": 2,
-          "records_exported": 2,
+          "records_read": 8,
+          "records_exported": 8,
           "truncated": false,
           "coverage_probe": null
         },
@@ -4667,21 +4667,136 @@
         },
         {
           "path": "raw/system_drivers/records.json",
-          "bytes": 629,
-          "sha256": "1db1c8e1280eb26cb6a2774b5bee2d3d01cdfadad521134a377c2688a89c2bac",
+          "bytes": 2731,
+          "sha256": "76e1979ffc451eb384cd481ac64bf440964bed2139130db96964f6126f370ae2",
           "role": "primary"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:10:36.0000000Z",
-        "end": "2026-03-01T12:10:36.0000000Z",
+        "start": "2026-03-01T12:10:42.0000000Z",
+        "end": "2026-03-01T12:10:42.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
       "expectation": {
         "declared": "the class returns at least one instance",
         "met": true,
-        "detail": "2 instances"
+        "detail": "8 instances"
+      },
+      "target_process": null
+    },
+    {
+      "id": "pnp_device_services",
+      "kind": "config_snapshot",
+      "required": false,
+      "status": "observed",
+      "status_reason": null,
+      "preflight": {
+        "ok": true,
+        "at_utc": "2026-03-01T12:10:57.0000000Z",
+        "checks": [
+          {
+            "name": "class_readable",
+            "ok": true,
+            "detail": "root/cimv2:Win32_PnPEntity"
+          }
+        ]
+      },
+      "command": [
+        "Get-CimInstance",
+        "-Namespace",
+        "root/cimv2",
+        "-ClassName",
+        "Win32_PnPEntity",
+        "-Property",
+        "Service,ClassGuid",
+        "-OperationTimeoutSec",
+        "300",
+        "-Filter",
+        "Present = TRUE"
+      ],
+      "started_utc": "2026-03-01T12:10:44.0000000Z",
+      "stopped_utc": "2026-03-01T12:10:58.0000000Z",
+      "exit_code": null,
+      "config_hash": {
+        "algorithm": "sha256",
+        "value": "1845426a5588f0ec9b66e3862eaf2b9db90c7dce156aa4399b545b5224401408"
+      },
+      "filter_hash": null,
+      "requested": {
+        "providers": [],
+        "keywords": [],
+        "stack_walk": [],
+        "counters": [],
+        "options": {
+          "class": "Win32_PnPEntity",
+          "namespace": "root/cimv2",
+          "properties": [
+            "Service",
+            "ClassGuid"
+          ],
+          "filter": "Present = TRUE",
+          "time_property": null,
+          "window_days": null,
+          "window_start_utc": null,
+          "window_end_utc": null,
+          "coverage_probe_filter": null,
+          "max_records": 20000,
+          "max_artifact_bytes": 67108864,
+          "timeout_seconds": 300
+        }
+      },
+      "enabled": {
+        "providers": [],
+        "keywords": [],
+        "stack_walk": [],
+        "counters": [],
+        "options": {
+          "class": "Win32_PnPEntity",
+          "namespace": "root/cimv2",
+          "properties": [
+            "Service",
+            "ClassGuid"
+          ],
+          "filter": "Present = TRUE",
+          "time_property": null,
+          "window_days": null,
+          "window_start_utc": null,
+          "window_end_utc": null,
+          "records_read": 10,
+          "records_exported": 10,
+          "truncated": false,
+          "coverage_probe": null
+        },
+        "verified_by": "Get-CimInstance returned without error under its operation timeout; the instance count and the coverage probe are in the expectation detail"
+      },
+      "events_lost": null,
+      "buffers_lost": null,
+      "buffers": null,
+      "artifacts": [
+        {
+          "path": "raw/pnp_device_services/query.json",
+          "bytes": 365,
+          "sha256": "1845426a5588f0ec9b66e3862eaf2b9db90c7dce156aa4399b545b5224401408",
+          "role": "config"
+        },
+        {
+          "path": "raw/pnp_device_services/records.json",
+          "bytes": 729,
+          "sha256": "a3336aa936dac39499253192300091c11fcbc0150eea3f6b84949102b78718dc",
+          "role": "primary"
+        }
+      ],
+      "raw_time_range": {
+        "start": "2026-03-01T12:10:57.0000000Z",
+        "end": "2026-03-01T12:10:57.0000000Z",
+        "domain": "system_time",
+        "unit": "iso_utc"
+      },
+      "expectation": {
+        "declared": "the class returns at least one instance",
+        "met": true,
+        "detail": "10 instances"
       },
       "target_process": null
     },
@@ -4693,7 +4808,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:11:33.0000000Z",
+        "at_utc": "2026-03-01T12:11:54.0000000Z",
         "checks": [
           {
             "name": "keys_readable",
@@ -4716,8 +4831,8 @@
         "Interrupt Management\\Affinity Policy;Interrupt Management\\MessageSignaledInterruptProperties",
         "RegEnumValueW"
       ],
-      "started_utc": "2026-03-01T12:10:44.0000000Z",
-      "stopped_utc": "2026-03-01T12:11:35.0000000Z",
+      "started_utc": "2026-03-01T12:11:05.0000000Z",
+      "stopped_utc": "2026-03-01T12:11:56.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -4803,13 +4918,13 @@
         {
           "path": "raw/state_after_interrupt_policy/result.json",
           "bytes": 323,
-          "sha256": "ba8a6828e24a3cfd57fe3c8e79ca3c636be79525ccc8c6be3d7158da8ccb608d",
+          "sha256": "39326aa0e3f0edbc2947dacbb0fc88735c77dd18ba02aa105761c787a605f54c",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:10:44.0000000Z",
-        "end": "2026-03-01T12:11:34.0000000Z",
+        "start": "2026-03-01T12:11:05.0000000Z",
+        "end": "2026-03-01T12:11:55.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -4828,7 +4943,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:11:39.0000000Z",
+        "at_utc": "2026-03-01T12:12:00.0000000Z",
         "checks": [
           {
             "name": "keys_readable",
@@ -4841,8 +4956,8 @@
         "Microsoft.Win32.RegistryKey.GetValue",
         "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers"
       ],
-      "started_utc": "2026-03-01T12:11:36.0000000Z",
-      "stopped_utc": "2026-03-01T12:11:41.0000000Z",
+      "started_utc": "2026-03-01T12:11:57.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:02.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -4922,13 +5037,13 @@
         {
           "path": "raw/state_after_graphics_tdr/result.json",
           "bytes": 331,
-          "sha256": "270683d46777ea7c1620868be049f5ee0cf6eadf17bbd5820e0839f2cddf6c05",
+          "sha256": "434d168f8b47714789d94276e92a55820599dc72a57aabe5645189b042d9f904",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:11:36.0000000Z",
-        "end": "2026-03-01T12:11:40.0000000Z",
+        "start": "2026-03-01T12:11:57.0000000Z",
+        "end": "2026-03-01T12:12:01.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -4947,7 +5062,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:11:46.0000000Z",
+        "at_utc": "2026-03-01T12:12:07.0000000Z",
         "checks": [
           {
             "name": "class_readable",
@@ -4967,8 +5082,8 @@
         "-OperationTimeoutSec",
         "50"
       ],
-      "started_utc": "2026-03-01T12:11:42.0000000Z",
-      "stopped_utc": "2026-03-01T12:11:47.0000000Z",
+      "started_utc": "2026-03-01T12:12:03.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:08.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5084,8 +5199,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:11:46.0000000Z",
-        "end": "2026-03-01T12:11:46.0000000Z",
+        "start": "2026-03-01T12:12:07.0000000Z",
+        "end": "2026-03-01T12:12:07.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5104,7 +5219,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:11:54.0000000Z",
+        "at_utc": "2026-03-01T12:12:15.0000000Z",
         "checks": [
           {
             "name": "class_readable",
@@ -5124,8 +5239,8 @@
         "-OperationTimeoutSec",
         "50"
       ],
-      "started_utc": "2026-03-01T12:11:48.0000000Z",
-      "stopped_utc": "2026-03-01T12:11:55.0000000Z",
+      "started_utc": "2026-03-01T12:12:09.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:16.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5223,8 +5338,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:11:54.0000000Z",
-        "end": "2026-03-01T12:11:54.0000000Z",
+        "start": "2026-03-01T12:12:15.0000000Z",
+        "end": "2026-03-01T12:12:15.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5243,7 +5358,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:11:58.0000000Z",
+        "at_utc": "2026-03-01T12:12:19.0000000Z",
         "checks": [
           {
             "name": "declaration_compiled",
@@ -5261,8 +5376,8 @@
         "kernel32.dll!GetLogicalProcessorInformationEx",
         "RelationAll"
       ],
-      "started_utc": "2026-03-01T12:11:56.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:00.0000000Z",
+      "started_utc": "2026-03-01T12:12:17.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:21.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5325,7 +5440,7 @@
         {
           "path": "raw/state_after_logical_processor_map/result.json",
           "bytes": 3460,
-          "sha256": "9a135727bb2bafaf967d805a48bb0bab47eb87251d76d1202298365bf95a5a3c",
+          "sha256": "46347e9c962e74a8883ce77462754a0d9716544fae8f2161563965c38ff134ff",
           "role": "report"
         },
         {
@@ -5336,8 +5451,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:11:56.0000000Z",
-        "end": "2026-03-01T12:11:59.0000000Z",
+        "start": "2026-03-01T12:12:17.0000000Z",
+        "end": "2026-03-01T12:12:20.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5356,7 +5471,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:03.0000000Z",
+        "at_utc": "2026-03-01T12:12:24.0000000Z",
         "checks": [
           {
             "name": "tool_present",
@@ -5369,8 +5484,8 @@
         "C:\\Windows\\System32\\powercfg.exe",
         "/getactivescheme"
       ],
-      "started_utc": "2026-03-01T12:12:01.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:05.0000000Z",
+      "started_utc": "2026-03-01T12:12:22.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:26.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5435,13 +5550,13 @@
         {
           "path": "raw/state_after_power_active_scheme/result.json",
           "bytes": 638,
-          "sha256": "db71c0eef063f2209678889a7559ba4af9e0a037a61a72d035bf7e63e493b158",
+          "sha256": "f15e1b78888c979b4bdf430b60f758f59ca1cb7a754143a7da5b5ab9854e4b21",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:01.0000000Z",
-        "end": "2026-03-01T12:12:04.0000000Z",
+        "start": "2026-03-01T12:12:22.0000000Z",
+        "end": "2026-03-01T12:12:25.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5460,7 +5575,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:08.0000000Z",
+        "at_utc": "2026-03-01T12:12:29.0000000Z",
         "checks": [
           {
             "name": "tool_present",
@@ -5473,8 +5588,8 @@
         "C:\\Windows\\System32\\powercfg.exe",
         "/list"
       ],
-      "started_utc": "2026-03-01T12:12:06.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:10.0000000Z",
+      "started_utc": "2026-03-01T12:12:27.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:31.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5539,13 +5654,13 @@
         {
           "path": "raw/state_after_power_schemes/result.json",
           "bytes": 1157,
-          "sha256": "9b58c08e68a5e1270114a7597e1346d16ae9fa3f256ca428bacfc3abbc7b248a",
+          "sha256": "9d05870ac632ece00e5923f9ce49d571b10aa841fdd097b9c1a1b6a90d746034",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:06.0000000Z",
-        "end": "2026-03-01T12:12:09.0000000Z",
+        "start": "2026-03-01T12:12:27.0000000Z",
+        "end": "2026-03-01T12:12:30.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5564,7 +5679,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:13.0000000Z",
+        "at_utc": "2026-03-01T12:12:34.0000000Z",
         "checks": [
           {
             "name": "tool_present",
@@ -5577,8 +5692,8 @@
         "C:\\Windows\\System32\\powercfg.exe",
         "/aliases"
       ],
-      "started_utc": "2026-03-01T12:12:11.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:15.0000000Z",
+      "started_utc": "2026-03-01T12:12:32.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:36.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5643,13 +5758,13 @@
         {
           "path": "raw/state_after_power_aliases/result.json",
           "bytes": 453,
-          "sha256": "0d89a2a1460fa70ef29820e64621f920cfe4c848114f3f2450565acf31b7cb71",
+          "sha256": "8c486975807b622b3179dfd2cf1b8aa36ea9b578eb5fe0ff2f827a3d18f34c1a",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:11.0000000Z",
-        "end": "2026-03-01T12:12:14.0000000Z",
+        "start": "2026-03-01T12:12:32.0000000Z",
+        "end": "2026-03-01T12:12:35.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5668,7 +5783,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:18.0000000Z",
+        "at_utc": "2026-03-01T12:12:39.0000000Z",
         "checks": [
           {
             "name": "tool_present",
@@ -5681,8 +5796,8 @@
         "C:\\Windows\\System32\\powercfg.exe",
         "/query"
       ],
-      "started_utc": "2026-03-01T12:12:16.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:20.0000000Z",
+      "started_utc": "2026-03-01T12:12:37.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:41.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5747,13 +5862,13 @@
         {
           "path": "raw/state_after_power_settings/result.json",
           "bytes": 6154,
-          "sha256": "13b07f123a212b1662abe2e666695103c2a9f699e519c59a281cb6df42dcf5bb",
+          "sha256": "14ba164f9ebc1f9f1c6b9ebed72fc09ca47d1a6f9117c2889f6bf6f7611eceb4",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:16.0000000Z",
-        "end": "2026-03-01T12:12:19.0000000Z",
+        "start": "2026-03-01T12:12:37.0000000Z",
+        "end": "2026-03-01T12:12:40.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5772,7 +5887,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:23.0000000Z",
+        "at_utc": "2026-03-01T12:12:44.0000000Z",
         "checks": [
           {
             "name": "tool_present",
@@ -5785,8 +5900,8 @@
         "C:\\Windows\\System32\\powercfg.exe",
         "/qh"
       ],
-      "started_utc": "2026-03-01T12:12:21.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:25.0000000Z",
+      "started_utc": "2026-03-01T12:12:42.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:46.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5851,13 +5966,13 @@
         {
           "path": "raw/state_after_power_settings_hidden/result.json",
           "bytes": 6815,
-          "sha256": "3d33588623e65e5b5ebb60c07cca3e12572d67f2b6d1dde2667c189b92fdbd1f",
+          "sha256": "66baa3908b0e6530aa4a6ebc29b961d9733fd5b1dc067e7fd3380efd2c4dc357",
           "role": "report"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:21.0000000Z",
-        "end": "2026-03-01T12:12:24.0000000Z",
+        "start": "2026-03-01T12:12:42.0000000Z",
+        "end": "2026-03-01T12:12:45.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -5876,7 +5991,7 @@
       "status_reason": "preflight failed, no documented read only path reachable from this collector: Microsoft documents the power mode (performance power slider) overlays and their GUIDs (https://learn.microsoft.com/windows-hardware/customize/desktop/customize-power-slider) and that \"powercfg /q\" without arguments enumerates the active overlay scheme when one is active (https://learn.microsoft.com/windows-hardware/design/device-experiences/powercfg-command-line-options), but no command that prints the active overlay by itself; the decoder compares the scheme GUID printed by /query (power_settings) with /getactivescheme (power_active_scheme) and names a documented overlay GUID when they differ, which is an interpretation of that sentence, not a direct read",
       "preflight": {
         "ok": false,
-        "at_utc": "2026-03-01T12:12:27.0000000Z",
+        "at_utc": "2026-03-01T12:12:48.0000000Z",
         "checks": [
           {
             "name": "read_path_available",
@@ -5888,8 +6003,8 @@
       "command": [
         "none"
       ],
-      "started_utc": "2026-03-01T12:12:26.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:28.0000000Z",
+      "started_utc": "2026-03-01T12:12:47.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:49.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -5954,7 +6069,7 @@
       "status_reason": "preflight failed, no documented read only path reachable from this collector: the current timer resolution has no documented read this collector can make: timeGetDevCaps (https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetdevcaps) returns the minimum and maximum period only, and Microsoft documents no public query of the period in effect; \"powercfg /energy\" observes the system for 60 seconds by default and writes a report file, which Microsoft documents for an idle system with no open programs (https://learn.microsoft.com/windows-hardware/design/device-experiences/powercfg-command-line-options), so it is left to the elevated task, and whether its report names the timer resolution and its requesters is a verification item, not a fact asserted here. \"powercfg /requests\" lists power requests, not timer requests, and is not timer evidence. Nothing here requests a timer period",
       "preflight": {
         "ok": false,
-        "at_utc": "2026-03-01T12:12:30.0000000Z",
+        "at_utc": "2026-03-01T12:12:51.0000000Z",
         "checks": [
           {
             "name": "read_path_available",
@@ -5966,8 +6081,8 @@
       "command": [
         "none"
       ],
-      "started_utc": "2026-03-01T12:12:29.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:31.0000000Z",
+      "started_utc": "2026-03-01T12:12:50.0000000Z",
+      "stopped_utc": "2026-03-01T12:12:52.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6037,7 +6152,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:42.0000000Z",
+        "at_utc": "2026-03-01T12:13:03.0000000Z",
         "checks": [
           {
             "name": "class_readable",
@@ -6057,8 +6172,8 @@
         "-OperationTimeoutSec",
         "50"
       ],
-      "started_utc": "2026-03-01T12:12:32.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:43.0000000Z",
+      "started_utc": "2026-03-01T12:12:53.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:04.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6151,13 +6266,13 @@
         {
           "path": "raw/state_after_processes/records.json",
           "bytes": 1874,
-          "sha256": "ad9efe1b997e7db8e4d7ce5cf4bd31e46f02d1047bb841bc2666c0f43651653c",
+          "sha256": "3d5b6d25701c95a1105c335c8fd2e2b464104fc93193f869de79624d544eaea1",
           "role": "primary"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:42.0000000Z",
-        "end": "2026-03-01T12:12:42.0000000Z",
+        "start": "2026-03-01T12:13:03.0000000Z",
+        "end": "2026-03-01T12:13:03.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -6176,7 +6291,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:48.0000000Z",
+        "at_utc": "2026-03-01T12:13:09.0000000Z",
         "checks": [
           {
             "name": "class_readable",
@@ -6198,8 +6313,8 @@
         "-Filter",
         "Name = 'DpcTimerRes.exe'"
       ],
-      "started_utc": "2026-03-01T12:12:44.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:49.0000000Z",
+      "started_utc": "2026-03-01T12:13:05.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:10.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6304,13 +6419,13 @@
         {
           "path": "raw/state_after_timer_helper_process/records.json",
           "bytes": 333,
-          "sha256": "115f8d755976bd0a3fef0ba4c898f1119c7ca7430cbd6786d9a5ecf1bc6565e6",
+          "sha256": "26ab4708e103507227189ca6338258ed9831e9bee477b13aa41e5d12340ca77b",
           "role": "primary"
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:48.0000000Z",
-        "end": "2026-03-01T12:12:48.0000000Z",
+        "start": "2026-03-01T12:13:09.0000000Z",
+        "end": "2026-03-01T12:13:09.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -6329,7 +6444,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:52.0000000Z",
+        "at_utc": "2026-03-01T12:13:13.0000000Z",
         "checks": [
           {
             "name": "parent_folder_exists",
@@ -6353,8 +6468,8 @@
         "C:\\Program Files\\Process Lasso",
         "System.Diagnostics.FileVersionInfo.GetVersionInfo"
       ],
-      "started_utc": "2026-03-01T12:12:50.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:54.0000000Z",
+      "started_utc": "2026-03-01T12:13:11.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:15.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6399,13 +6514,13 @@
         {
           "path": "raw/state_after_process_lasso_install/listing.json",
           "bytes": 2005,
-          "sha256": "0102dcab16f159ad70d127d77cc50166613684e8f4ee24f21a88d3d19de1c1e0",
+          "sha256": "0d2462e9a10fe7154e2055df42e1e62ec51e78a0d264acc2b44d6e302c9f230f",
           "role": "primary"
         },
         {
           "path": "raw/state_after_process_lasso_install/result.json",
           "bytes": 252,
-          "sha256": "c3c1b5b294c0793fbdacf63f5dbf3e2090fbf80d6189d5159e69b624c14864f1",
+          "sha256": "12237fafbe156bf6dc721eed59cf6b11c2f5739556be33b76e0d0c2410d5a9c7",
           "role": "report"
         },
         {
@@ -6416,8 +6531,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:50.0000000Z",
-        "end": "2026-03-01T12:12:53.0000000Z",
+        "start": "2026-03-01T12:13:11.0000000Z",
+        "end": "2026-03-01T12:13:14.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -6436,7 +6551,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:12:57.0000000Z",
+        "at_utc": "2026-03-01T12:13:18.0000000Z",
         "checks": [
           {
             "name": "file_exists",
@@ -6454,8 +6569,8 @@
         "System.IO.File.ReadAllBytes",
         "C:\\ProgramData\\ProcessLasso\\config\\prolasso.ini"
       ],
-      "started_utc": "2026-03-01T12:12:55.0000000Z",
-      "stopped_utc": "2026-03-01T12:12:59.0000000Z",
+      "started_utc": "2026-03-01T12:13:16.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:20.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6501,7 +6616,7 @@
           "readable": true,
           "source_bytes": 504,
           "source_sha256": "8b5885e1859ed96f4d15c7ff9dad9e1ca71eea33204f4d3f5605db4abaf37886",
-          "last_write_time_utc": "2026-02-28T12:10:42.0000000Z",
+          "last_write_time_utc": "2026-02-28T12:11:03.0000000Z",
           "mode": "copy",
           "content_kept": true,
           "copy_is_verbatim": false
@@ -6521,7 +6636,7 @@
         {
           "path": "raw/state_after_process_lasso_config/result.json",
           "bytes": 902,
-          "sha256": "906fed4a8195684ca9957cd08791ab372f2ce8d119de024eef24cec996c99230",
+          "sha256": "09f09624a6882ee4147cc136ded514e00a5cea899dea8cafd6e1396786d59dac",
           "role": "report"
         },
         {
@@ -6532,8 +6647,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:12:55.0000000Z",
-        "end": "2026-03-01T12:12:58.0000000Z",
+        "start": "2026-03-01T12:13:16.0000000Z",
+        "end": "2026-03-01T12:13:19.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -6552,7 +6667,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:13:02.0000000Z",
+        "at_utc": "2026-03-01T12:13:23.0000000Z",
         "checks": [
           {
             "name": "file_exists",
@@ -6572,8 +6687,8 @@
         "C:\\ProgramData\\ProcessLasso\\logs\\prolasso.log",
         "C:\\ProgramData\\ProcessLasso\\prolasso.log"
       ],
-      "started_utc": "2026-03-01T12:13:00.0000000Z",
-      "stopped_utc": "2026-03-01T12:13:04.0000000Z",
+      "started_utc": "2026-03-01T12:13:21.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:25.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6612,7 +6727,7 @@
           "readable": true,
           "source_bytes": 343,
           "source_sha256": "0be296947e60c204f3ebc4bbf4a2261ff32da208e2227087de4251d7454d0c42",
-          "last_write_time_utc": "2026-02-28T12:10:42.0000000Z",
+          "last_write_time_utc": "2026-02-28T12:11:03.0000000Z",
           "mode": "summary",
           "content_kept": false,
           "copy_is_verbatim": null
@@ -6626,13 +6741,13 @@
         {
           "path": "raw/state_after_process_lasso_log/log-summary.json",
           "bytes": 340,
-          "sha256": "d751ace42586596546cec7fbf795cecf959e45f6a95a2b20f7f0f76a24deda3a",
+          "sha256": "b93c976e596550ee8d7f2dc6b1215c3a8b9051f7d7f6bb5a54d0604d8c15cd5f",
           "role": "primary"
         },
         {
           "path": "raw/state_after_process_lasso_log/result.json",
           "bytes": 912,
-          "sha256": "64f7e6a231263a778ee84a5b005b15b68955d5fd5dd10823ee2414f41f3c519a",
+          "sha256": "4cf6b4989429899b2922536852596b705ee1c8a2a6ae7306fab0d6a2f4973380",
           "role": "report"
         },
         {
@@ -6643,8 +6758,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:13:00.0000000Z",
-        "end": "2026-03-01T12:13:03.0000000Z",
+        "start": "2026-03-01T12:13:21.0000000Z",
+        "end": "2026-03-01T12:13:24.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -6663,7 +6778,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:13:07.0000000Z",
+        "at_utc": "2026-03-01T12:13:28.0000000Z",
         "checks": [
           {
             "name": "parent_folder_exists",
@@ -6687,8 +6802,8 @@
         "C:\\Program Files\\Stutter Guard",
         "System.Diagnostics.FileVersionInfo.GetVersionInfo"
       ],
-      "started_utc": "2026-03-01T12:13:05.0000000Z",
-      "stopped_utc": "2026-03-01T12:13:09.0000000Z",
+      "started_utc": "2026-03-01T12:13:26.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:30.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6733,13 +6848,13 @@
         {
           "path": "raw/state_after_stutter_guard_install/listing.json",
           "bytes": 657,
-          "sha256": "00b9a6441182a4c8930fb66e112901f3344afd0694b1f0ef26f43893e01eabbc",
+          "sha256": "f543a5e65426f525a283aa3879d635d24e8d227f7c51eb08a33fb95d5fbebccb",
           "role": "primary"
         },
         {
           "path": "raw/state_after_stutter_guard_install/result.json",
           "bytes": 252,
-          "sha256": "6ee3a108226afb5f54b465d9965b55e79dbd72704400cfb41fffc2e4de234d08",
+          "sha256": "8713ba65f49e325157fb9d8f1e95a96b2408268a0a6f0c1883106d48f8edfb37",
           "role": "report"
         },
         {
@@ -6750,8 +6865,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:13:05.0000000Z",
-        "end": "2026-03-01T12:13:08.0000000Z",
+        "start": "2026-03-01T12:13:26.0000000Z",
+        "end": "2026-03-01T12:13:29.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -6770,7 +6885,7 @@
       "status_reason": null,
       "preflight": {
         "ok": true,
-        "at_utc": "2026-03-01T12:13:12.0000000Z",
+        "at_utc": "2026-03-01T12:13:33.0000000Z",
         "checks": [
           {
             "name": "file_exists",
@@ -6788,8 +6903,8 @@
         "System.IO.File.ReadAllBytes",
         "C:\\ProgramData\\Stutter Guard\\journal.json"
       ],
-      "started_utc": "2026-03-01T12:13:10.0000000Z",
-      "stopped_utc": "2026-03-01T12:13:14.0000000Z",
+      "started_utc": "2026-03-01T12:13:31.0000000Z",
+      "stopped_utc": "2026-03-01T12:13:35.0000000Z",
       "exit_code": null,
       "config_hash": {
         "algorithm": "sha256",
@@ -6835,7 +6950,7 @@
           "readable": true,
           "source_bytes": 560,
           "source_sha256": "0ba93cb109ea4eec1adf4f60cb995ee4782e30f84016f4e2562aab3addf1ded3",
-          "last_write_time_utc": "2026-02-28T12:10:42.0000000Z",
+          "last_write_time_utc": "2026-02-28T12:11:03.0000000Z",
           "mode": "copy",
           "content_kept": true,
           "copy_is_verbatim": false
@@ -6855,7 +6970,7 @@
         {
           "path": "raw/state_after_stutter_guard_journal/result.json",
           "bytes": 888,
-          "sha256": "8a57125b13812c8315cf69ceb6a86cc5dfd4aeb48e053096697515af3ddef44b",
+          "sha256": "c521f0a23d275e7c213168093c7826187ed09a0bd48bf2c222d2e30151ab75fd",
           "role": "report"
         },
         {
@@ -6866,8 +6981,8 @@
         }
       ],
       "raw_time_range": {
-        "start": "2026-03-01T12:13:10.0000000Z",
-        "end": "2026-03-01T12:13:13.0000000Z",
+        "start": "2026-03-01T12:13:31.0000000Z",
+        "end": "2026-03-01T12:13:34.0000000Z",
         "domain": "system_time",
         "unit": "iso_utc"
       },
@@ -7647,7 +7762,7 @@
     },
     {
       "name": "collector:driver-inventory",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "<install directory>\\driver-inventory.ps1",
       "sha256": null
     }
@@ -7829,7 +7944,7 @@
       {
         "name": "free_space",
         "ok": true,
-        "detail": "500000000000 bytes free on C:\\; the scenario needs at least 12937330688"
+        "detail": "500000000000 bytes free on C:\\; the scenario needs at least 13004439552"
       },
       {
         "name": "tool:xperf",
@@ -7847,7 +7962,7 @@
     "runner_version": "1.1.0",
     "scenario": "s1",
     "scenario_version": "1.1.0",
-    "minimum_free_bytes": 12937330688,
+    "minimum_free_bytes": 13004439552,
     "clock_brackets_live": true,
     "steps": [
       {
@@ -8081,14 +8196,15 @@
         "required": false,
         "sources": [
           "pnp_signed_drivers",
-          "system_drivers"
+          "system_drivers",
+          "pnp_device_services"
         ],
         "outcome": "completed",
         "exit_code": 0,
         "summary_status": "ok",
         "started_utc": "2026-03-01T12:10:20.0000000Z",
-        "stopped_utc": "2026-03-01T12:10:39.0000000Z",
-        "deadline_seconds": 1020,
+        "stopped_utc": "2026-03-01T12:11:00.0000000Z",
+        "deadline_seconds": 1320,
         "ready": null,
         "private_removed": null,
         "session_end": null,
@@ -8124,8 +8240,8 @@
         "outcome": "completed",
         "exit_code": 0,
         "summary_status": "partial",
-        "started_utc": "2026-03-01T12:10:41.0000000Z",
-        "stopped_utc": "2026-03-01T12:13:16.0000000Z",
+        "started_utc": "2026-03-01T12:11:02.0000000Z",
+        "stopped_utc": "2026-03-01T12:13:37.0000000Z",
         "deadline_seconds": 1270,
         "ready": null,
         "private_removed": null,

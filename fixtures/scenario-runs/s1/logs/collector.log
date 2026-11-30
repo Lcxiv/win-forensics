@@ -32,11 +32,11 @@ source system_bugcheck_events: the binary .evtx export was not produced (synthet
 2026-03-01T12:09:54.0000000Z step tdr: completed, exit code 0, status partial
 2026-03-01T12:09:55.0000000Z step reliability: reliability-records starts, deadline 1020 s
 2026-03-01T12:10:18.0000000Z step reliability: completed, exit code 0, status ok
-2026-03-01T12:10:19.0000000Z step drivers: driver-inventory starts, deadline 1020 s
-2026-03-01T12:10:39.0000000Z step drivers: completed, exit code 0, status ok
-2026-03-01T12:10:40.0000000Z step state_after: config-snapshot starts, deadline 1270 s
+2026-03-01T12:10:19.0000000Z step drivers: driver-inventory starts, deadline 1320 s
+2026-03-01T12:11:00.0000000Z step drivers: completed, exit code 0, status ok
+2026-03-01T12:11:01.0000000Z step state_after: config-snapshot starts, deadline 1270 s
 step state_after stderr: source process_lasso_config: the file was copied with 2 user profile folder names, 1 e-mail shaped tokens, 1 UNC host names and 0 hardware addresses replaced by pseudonyms; result.json holds the SHA-256 of the original bytes
 source process_lasso_log: the file exists and was summarised, not copied; the vendor log is history whose lines can carry process command line arguments, whatever IncludeCommandLines says now, and no shape rule reliably removes them
 source stutter_guard_journal: the file was copied with 1 user profile folder names, 0 e-mail shaped tokens, 0 UNC host names and 0 hardware addresses replaced by pseudonyms; result.json holds the SHA-256 of the original bytes
-2026-03-01T12:13:16.0000000Z step state_after: completed, exit code 0, status partial
-2026-03-01T12:13:17.0000000Z manifest written: bundle 20260301T120001Z_s1_ae3a76a9, status partial, 146 artifacts
+2026-03-01T12:13:37.0000000Z step state_after: completed, exit code 0, status partial
+2026-03-01T12:13:38.0000000Z manifest written: bundle 20260301T120001Z_s1_ae3a76a9, status partial, 148 artifacts

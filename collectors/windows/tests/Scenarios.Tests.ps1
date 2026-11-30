@@ -344,7 +344,7 @@ Describe 'the scenario runner' {
             $entry['status_reason'] | Should -Match 'refused to start'
             @($entry['artifacts']).Count | Should -Be 0
         }
-        @($m['collectors']).Count | Should -Be 54
+        @($m['collectors']).Count | Should -Be 55
         @($m['collectors'] | Where-Object { $_['id'].StartsWith('state_before_') }).Count | Should -Be 19
         @($m['run']['steps'] | ForEach-Object { $_['outcome'] } | Select-Object -Unique) | Should -Be @('not_started')
         # Nothing ran, so nobody was asked to start or close the game.
@@ -516,7 +516,7 @@ Describe 'the scenario runner' {
         $extra = & (Get-WfRegistryEntry -Name 'presentmon-frames')['DiskExtra'] ([int64]67108864)
         (2 * [int64]67108864 + $extra) | Should -Be (Get-WfPresentMonPeakBytesBound -MaxArtifactBytes 67108864)
         $run = Invoke-TestRun -OutputDirectory $script:out
-        $run.Manifest['run']['minimum_free_bytes'] | Should -Be 12937330688
+        $run.Manifest['run']['minimum_free_bytes'] | Should -Be 13004439552
     }
 
     It 'fails the run when a required capture lost events, and keeps what the collector said' {
