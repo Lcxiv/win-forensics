@@ -728,28 +728,50 @@ function Compare-SessionBracketEventCounts {
 }
 
 function Compare-SessionBracketConfig {
-    # Each configuration value as read at the baseline and after: present,
-    # type and bytes, and whether they are the same.
+    # Each configuration key and value as read at the baseline and after:
+    # rows over the keys and value names of both reads, so a key or value
+    # that is in one read only is a row that differs. A key with no value in
+    # either read (absent, or not readable, both times) is one row whose name
+    # is null.
     param([object[]]$Before, [object[]]$After)
     $out = New-Object 'System.Collections.Generic.List[object]'
-    $index = @{}
-    foreach ($key in $Before) { foreach ($value in @($key['values'])) { $index[[string]$key['path'] + '|' + [string]$value['name']] = @{ Key = $key; Value = $value } } }
-    foreach ($key in $After) {
-        foreach ($value in @($key['values'])) {
-            $id = [string]$key['path'] + '|' + [string]$value['name']
-            $old = $null
-            if ($index.ContainsKey($id)) { $old = $index[$id] }
-            $describe = {
-                param($k, $v)
-                if ($null -eq $k) { return 'not read' }
-                if ($k['error_kind']) { return ('unknown (' + [string]$k['error_kind'] + ')') }
-                if (-not $k['exists']) { return 'absent (key absent)' }
-                if (-not $v['present']) { return 'absent' }
-                return ([string]$v['kind'] + ' ' + [string]$v['bytes_hex'])
+    $beforeKeys = @{}
+    $afterKeys = @{}
+    $paths = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($key in $After) { $path = [string]$key['path']; if (-not $afterKeys.ContainsKey($path)) { $afterKeys[$path] = $key; $paths.Add($path) } }
+    foreach ($key in $Before) { $path = [string]$key['path']; if (-not $beforeKeys.ContainsKey($path)) { $beforeKeys[$path] = $key; if (-not $afterKeys.ContainsKey($path)) { $paths.Add($path) } } }
+    $describe = {
+        param($k, $valueName)
+        if ($null -eq $k) { return 'not read' }
+        if ($k['error_kind']) { return ('unknown (' + [string]$k['error_kind'] + ')') }
+        if (-not $k['exists']) { return 'absent (key absent)' }
+        if ($null -eq $valueName) { return 'present' }
+        foreach ($v in @($k['values'])) {
+            if ($null -eq $v) { continue }
+            if ([string]$v['name'] -ne [string]$valueName) { continue }
+            if (-not $v['present']) { return 'absent' }
+            return ([string]$v['kind'] + ' ' + [string]$v['bytes_hex'])
+        }
+        return 'not read'
+    }
+    foreach ($path in $paths) {
+        $old = $beforeKeys[$path]
+        $new = $afterKeys[$path]
+        $seen = @{}
+        $names = New-Object 'System.Collections.Generic.List[object]'
+        foreach ($key in @($new, $old)) {
+            if ($null -eq $key) { continue }
+            foreach ($value in @($key['values'])) {
+                if ($null -eq $value) { continue }
+                $valueName = [string]$value['name']
+                if (-not $seen.ContainsKey($valueName)) { $seen[$valueName] = $true; $names.Add($valueName) }
             }
-            $beforeText = $(if ($null -eq $old) { 'not read' } else { & $describe $old['Key'] $old['Value'] })
-            $afterText = & $describe $key $value
-            $out.Add([ordered]@{ path = $key['path']; name = $value['name']; before = $beforeText; after = $afterText; same = ($beforeText -eq $afterText) })
+        }
+        if ($names.Count -eq 0) { $names.Add($null) }
+        foreach ($valueName in $names) {
+            $beforeText = & $describe $old $valueName
+            $afterText = & $describe $new $valueName
+            $out.Add([ordered]@{ path = $path; name = $valueName; before = $beforeText; after = $afterText; same = ($beforeText -eq $afterText) })
         }
     }
     return , $out.ToArray()

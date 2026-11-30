@@ -120,6 +120,13 @@
       "same": true
     },
     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+      "name": null,
+      "before": "absent (key absent)",
+      "after": "absent (key absent)",
+      "same": true
+    },
+    {
       "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
       "name": "Disabled",
       "before": "absent",
@@ -152,6 +159,20 @@
       "name": "LoggingDisabled",
       "before": "absent",
       "after": "absent",
+      "same": true
+    },
+    {
+      "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+      "name": null,
+      "before": "absent (key absent)",
+      "after": "absent (key absent)",
+      "same": true
+    },
+    {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\PCHealth\\ErrorReporting",
+      "name": null,
+      "before": "absent (key absent)",
+      "after": "absent (key absent)",
       "same": true
     }
   ],

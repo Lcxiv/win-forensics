@@ -1148,8 +1148,8 @@
         },
         {
           "path": "raw/session_delta/system_delta.json",
-          "bytes": 4319,
-          "sha256": "ef8749f8d1ddbd4718e23d78d308d3c37a269a8ede3e275372a5efd0b0bb4964",
+          "bytes": 4952,
+          "sha256": "2a2395b96c2be41079d71a63fe709773e5e1a601d3c736d081072187367ac7bc",
           "role": "report"
         }
       ],

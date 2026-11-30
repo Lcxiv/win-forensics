@@ -110,6 +110,43 @@ Describe 'session-bracket from the logon task to the after read' {
         $delta.status | Should -BeExactly 'capture_failed'
         $delta.status_reason | Should -Match 'changed manifest\.json'
     }
+
+    It 'reports a configuration key that is <Name> between the reads as rows that differ' -ForEach @(
+        @{
+            Name = 'removed'; Folder = 'desktop-key-removed'; Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl'
+            Value = 'CrashDumpEnabled'; WasText = 'DWord 01000000'; NowText = 'absent (key absent)'; RowCount = 3
+            Change = { $global:WfSynthetic.Registry.Remove('HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl') }
+        },
+        @{
+            Name = 'added'; Folder = 'desktop-key-added'; Path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'
+            Value = 'Disabled'; WasText = 'absent (key absent)'; NowText = 'DWord 01000000'; RowCount = 4
+            Change = { $global:WfSynthetic.Registry['HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting'] = @{ Values = @(@{ Name = 'Disabled'; Kind = 'DWord'; Data = 1 }); SubKeys = @() } }
+        }
+    ) {
+        $desktop = Join-Path $TestDrive $Folder
+        $null = New-Item -ItemType Directory -Path $desktop
+        Start-Stage -Stage 'baseline' -Desktop $desktop
+        $null = Invoke-Bracket -Arguments @{ ToEvidenceFolder = $true }
+
+        Start-Stage -Stage 'after' -Desktop $desktop
+        & $Change
+        $after = Invoke-Bracket -Arguments @{ ToEvidenceFolder = $true; Phase = 'after' }
+        $after.ExitCode | Should -Be 0
+        $afterFolder = @(Get-ChildItem -LiteralPath (Join-Path $desktop 'latency-evidence') -Directory | Where-Object { $_.Name -like 'session-after-*' })[0]
+        (Get-Source -Manifest (Read-Manifest -Bundle $afterFolder.FullName) -Id 'session_delta').status | Should -BeExactly 'observed'
+        $system = Get-Content -LiteralPath (Join-Path $afterFolder.FullName 'raw/session_delta/system_delta.json') -Raw | ConvertFrom-Json
+        $rows = @($system.config | Where-Object { $_.path -eq $Path })
+        $rows.Count | Should -Be $RowCount -Because 'every value the key was asked for is a row, whichever read held the key'
+        @($rows | Where-Object { $_.same }).Count | Should -Be 0
+        $row = @($rows | Where-Object { $_.name -eq $Value })[0]
+        $row.before | Should -BeExactly $WasText
+        $row.after | Should -BeExactly $NowText
+        @($system.config | Where-Object { $_.path -ne $Path -and -not $_.same }).Count | Should -Be 0 -Because 'the keys that did not change stay the same'
+        $untouched = @($system.config | Where-Object { $_.path -eq 'HKLM:\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting' })
+        $untouched.Count | Should -Be 1 -Because 'a key absent at both reads is one row for the key itself'
+        $untouched[0].before | Should -BeExactly 'absent (key absent)'
+        $untouched[0].same | Should -BeTrue
+    }
 }
 
 Describe 'the session-bracket game guard' {
